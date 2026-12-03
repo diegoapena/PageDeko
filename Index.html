@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06070b" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306070b'/%3E%3Cpath d='M16 6l9 10-9 10-9-10z' fill='%2322e0ff'/%3E%3C/svg%3E"
+  />
+  <title>Deko — Diego Apeña | Portafolio de videojuegos</title>
+  <meta
+    name="description"
+    content="Portafolio de Deko (Diego Apeña), diseñador y desarrollador de videojuegos en formación."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="Styles.css" />
+
+  <!-- Evita el "flash" de contenido antes de que actúe el JS -->
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+
+<body>
+  <!-- ============================================================
+       FONDOS DECORATIVOS (rejilla, ruido, glows)
+  ============================================================ -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVEGACIÓN
+  ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Inicio">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">Deko</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#about" class="nav-link">Sobre mí</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Proyectos</a>
+        <a href="#contact" class="nav-link">Contacto</a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hablemos</a>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         01 · HERO
+    ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Disponible para proyectos · Remoto / Híbrido
+          </p>
+
+          <!-- ✏️ PERSONALIZA: tu nombre y alias -->
+          <h1 class="hero-title reveal">
+            <span class="line gradient-text">Deko</span>
+            <span class="hero-name">Diego Apeña</span>
+          </h1>
+
+          <p class="hero-role reveal">
+            <span>Diseñador y desarrollador de videojuegos</span>
+          </p>
+
+          <p class="hero-pitch reveal">Me estoy formando como diseñador y desarrollador de videojuegos. Me interesa crear atmósferas que sorprendan.</p>
+
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn btn-primary">
+              Explorar proyectos <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Contactar <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <dl class="hero-stats reveal">
+            <div class="stat">
+              <dt>Años creando</dt>
+              <dd><span data-count="3">3</span></dd>
+            </div>
+            <div class="stat">
+              <dt>Proyectos</dt>
+              <dd><span data-count="10">10</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Tarjeta tipo "player card" -->
+        <aside class="hero-visual reveal" aria-label="Ficha de desarrollador">
+          <div class="player-card">
+            <div class="player-card__top"><span class="status"><i aria-hidden="true"></i>En desarrollo</span></div>
+
+            <div class="player-card__avatar" aria-hidden="true">
+              <span>◈</span>
+            </div>
+
+            <h2 class="player-card__name">OverWrite</h2>
+            <p class="player-card__class">Roblox Studio</p>
+            <a class="link-arrow" href="#projects">Ver proyectos <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         02 · SOBRE MÍ
+    ============================================================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head">
+
+          <h2 class="section-title">Sobre mí</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>Diseñador y desarrollador de videojuegos en formación, apasionado por cuidar hasta el más mínimo detalle para crear experiencias memorables. Mi objetivo va más allá de programar mecánicas: busco diseñar atmósferas que logren sorprenderme incluso a mí mismo como creador.</p>
+            <p>Cuento con habilidades multidisciplinarias en diseño de niveles y mapas, modelado, interfaz de usuario (UI) y diseño sonoro, con el firme propósito de conectar con las personas a través de un trabajo minucioso y dedicado.</p>
+
+            <div class="about-actions">
+              <a href="#projects" class="link-arrow">Ver cómo se aplica en mis juegos <span>→</span></a>
+            </div>
+          </div>
+
+          <aside class="terminal reveal" aria-label="Perfil en formato terminal">
+            <div class="terminal__bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="terminal__title">deko@studio: ~/profile</span>
+            </div>
+            <pre class="terminal__body"><code><span class="t-cmd">$ whoami</span>
+<span class="t-out">Diego Apeña</span>
+
+<span class="t-cmd">$ cat focus.txt</span>
+<span class="t-out">diseño de niveles y mapas
+modelado
+interfaz de usuario
+diseño sonoro</span>
+
+<span class="t-cmd">$ ls tools/</span>
+<span class="t-out">unity/  construct/  roblox/</span>
+
+<span class="t-cmd">$ ./status</span>
+<span class="t-ok">✔ OverWrite en desarrollo</span>
+<span class="t-cursor" aria-hidden="true">█</span></code></pre>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 · SKILLS
+    ============================================================ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section-head">
+
+          <h2 class="section-title">Habilidades</h2>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal" style="--c: #65edda">
+            <div class="skill-card__head">
+              <span class="skill-chip" aria-hidden="true">◇</span>
+              <div class="skill-card__text"><h3>Diseño de niveles y mapas</h3></div>
+            </div>
+          </article>
+          <article class="skill-card reveal" style="--c: #8da8ff">
+            <div class="skill-card__head">
+              <span class="skill-chip" aria-hidden="true">⬡</span>
+              <div class="skill-card__text"><h3>Modelado</h3></div>
+            </div>
+          </article>
+          <article class="skill-card reveal" style="--c: #ffc578">
+            <div class="skill-card__head">
+              <span class="skill-chip" aria-hidden="true">▦</span>
+              <div class="skill-card__text"><h3>Interfaz de usuario (UI)</h3></div>
+            </div>
+          </article>
+          <article class="skill-card reveal" style="--c: #ff8cc3">
+            <div class="skill-card__head">
+              <span class="skill-chip" aria-hidden="true">♫</span>
+              <div class="skill-card__text"><h3>Diseño sonoro</h3></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 · PROYECTOS
+    ============================================================ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head">
+
+          <h2 class="section-title">Juegos &amp; prototipos</h2>
+          <p class="section-sub">
+            Explora mis juegos por motor y abre cada tarjeta para ver el proyecto.
+          </p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filtrar proyectos por motor">
+          <button class="filter is-active" data-filter="all" aria-pressed="true">Todo</button>
+          <button class="filter" data-filter="unreal" aria-pressed="false">Unreal</button>
+          <button class="filter" data-filter="unity" aria-pressed="false">Unity</button>
+          <button class="filter" data-filter="construct" aria-pressed="false">Construct</button>
+          <button class="filter" data-filter="roblox" aria-pressed="false">Roblox</button>
+        </div>
+
+        <!-- Las tarjetas se generan desde PROJECTS en Scripts.js -->
+        <div class="projects-grid" id="projectsGrid"></div>
+        <p class="projects-note projects-empty" id="projectsEmpty" role="status" hidden></p>
+
+        <noscript>
+          <p class="projects-note">
+            Activa JavaScript para ver la galería interactiva de proyectos.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 · CONTACTO
+    ============================================================ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <header class="section-head">
+
+          <h2 class="section-title">¿Construimos algo jugable?</h2>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+            <p class="contact-text">Cuéntame qué estás creando y en qué etapa se encuentra tu proyecto.</p>
+            <a class="contact-mail" href="mailto:diego.apena.dm@gmail.com">
+              <span class="contact-mail__icon" aria-hidden="true">✉</span>
+              diego.apena.dm@gmail.com
+            </a>
+
+            <ul class="socials">
+              <li><a href="https://www.instagram.com/deko_o08/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.tiktok.com/@deko_a0" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://diegoa-26.itch.io/" target="_blank" rel="noopener">itch.io <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.youtube.com/@dekoa_official" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://kick.com/deko-a" target="_blank" rel="noopener">Kick <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cfName">Nombre</label>
+              <input id="cfName" name="name" type="text" placeholder="Tu nombre o estudio" autocomplete="name" required />
+              <span class="field-error">Escribe tu nombre.</span>
+            </div>
+
+            <div class="field">
+              <label for="cfEmail">Email</label>
+              <input id="cfEmail" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+              <span class="field-error">Introduce un email válido.</span>
+            </div>
+
+            <div class="field">
+              <label for="cfMessage">Mensaje</label>
+              <textarea
+                id="cfMessage"
+                name="message"
+                rows="5"
+                placeholder="Género, etapa del proyecto y qué necesitas de mí..."
+                required
+              ></textarea>
+              <span class="field-error">Cuéntame un poco más (mín. 20 caracteres).</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Abrir en mi correo <span aria-hidden="true">→</span>
+            </button>
+            <p class="form-note">
+              Se abrirá un borrador en tu aplicación de correo.
+            </p>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span class="brand-mark">◆</span> Deko
+      </p>
+      <p class="footer-meta">© <span id="year">2026</span> Diego Apeña · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL DE PROYECTO
+  ============================================================ -->
+  <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close></div>
+
+    <div class="modal-card">
+      <button class="modal-close" data-close aria-label="Cerrar detalles">✕</button>
+
+      <div class="modal-media">
+        <img id="modalImage" alt="" hidden />
+        <video id="modalDemo" controls muted playsinline preload="none" aria-label="Demostración del juego" hidden></video>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-kicker" id="modalKicker"></p>
+        <h3 class="modal-title" id="modalTitle">Título</h3>
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="modal-actions">
+          <a id="modalPlay" class="btn btn-primary" target="_blank" rel="noopener">
+            Ver en itch.io <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso flotante -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Botón volver arriba -->
+  <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+  <script src="Scripts.js" defer></script>
+</body>
+</html>
