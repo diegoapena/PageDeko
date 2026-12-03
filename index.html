@@ -35,6 +35,7 @@
   <div class="bg" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-noise" aria-hidden="true"></div>
+  <canvas class="code-field" id="codeField" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ============================================================
@@ -96,6 +97,7 @@
               Explorar proyectos <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
             <a href="#contact" class="btn btn-ghost">Contactar <span aria-hidden="true">↗</span></a>
+            <button type="button" class="code-toggle" id="codeToggle" aria-pressed="true" hidden>Fondo animado</button>
           </div>
 
           <dl class="hero-stats reveal">
@@ -357,6 +359,37 @@ diseño sonoro</span>
 
   <!-- Botón volver arriba -->
   <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+  <aside class="portfolio-assistant" id="portfolioAssistant" aria-label="Asistente del portafolio" hidden>
+    <section class="assistant-panel" id="assistantPanel" aria-labelledby="assistantTitle" hidden>
+      <header class="assistant-header">
+        <div>
+          <h2 id="assistantTitle">Mini Deko</h2>
+          <p>Guía del portafolio</p>
+        </div>
+        <button class="assistant-close" id="assistantClose" type="button" aria-label="Cerrar asistente">×</button>
+      </header>
+      <div class="assistant-intro">
+        <img src="assets/assistant/help.png" alt="" width="201" height="291" />
+        <p id="assistantMessage" role="status">¡Hola! ¿Qué quieres explorar?</p>
+      </div>
+      <div class="assistant-actions">
+        <button type="button" data-assistant="projects">Ver juegos</button>
+        <button type="button" data-assistant="demos">Ver una demo</button>
+        <button type="button" data-assistant="about">Sobre Diego</button>
+        <button type="button" data-assistant="contact">Contacto</button>
+      </div>
+      <form class="assistant-search" id="assistantSearch" hidden>
+        <label for="assistantProject">Elige un juego</label>
+        <select id="assistantProject"></select>
+        <button type="submit">Abrir demo</button>
+      </form>
+    </section>
+    <button class="assistant-toggle" id="assistantToggle" type="button" aria-controls="assistantPanel" aria-expanded="false">
+      <img id="assistantPose" src="assets/assistant/idle.png" alt="" width="168" height="286" />
+      <span>Mini Deko</span>
+    </button>
+  </aside>
 
   <script src="Scripts.js" defer></script>
 </body>

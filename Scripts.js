@@ -577,6 +577,171 @@ function initHeroSpotlight() {
   );
 }
 
+function initCodeField() {
+  const canvas = $("#codeField");
+  const toggle = $("#codeToggle");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const snippets = [
+    "void Update()", "Vector3.up", "await nextFrame()", "if (isPlaying)",
+    "scene.Load()", "onInput()", "return toPlay;", "state = READY",
+    "Time.deltaTime", "spawn(player)", "lerp(a, b, t)", "local player",
+    "input:jump()", "ui.show()", "const world = {}", "camera.follow()"
+  ];
+  let width, height, fragments;
+  let frame = 0;
+  let lastTime = 0;
+  let elapsed = 0;
+  let playing = !prefersReducedMotion;
+  let pointer = null;
+  let ripple = null;
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const columns = width < 650 ? 3 : 6;
+    fragments = Array.from({ length: columns * 5 }, (_, index) => ({
+      x: ((index % columns + 0.13) / columns) * width,
+      y: (Math.floor(index / columns) / 5) * height + Math.random() * height / 6,
+      speed: 8 + Math.random() * 14,
+      text: snippets[index % snippets.length],
+      hue: [164, 188, 260][index % 3]
+    }));
+    if (!playing) draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = `${width < 650 ? 10 : 12}px "JetBrains Mono", monospace`;
+    for (const fragment of fragments) {
+      const y = ((fragment.y + elapsed * fragment.speed) % (height + 40)) - 20;
+      const x = fragment.x + Math.sin(y * 0.018 + elapsed * 0.4) * 15;
+      const dx = pointer ? x - pointer.x : 0;
+      const dy = pointer ? y - pointer.y : 0;
+      const distance = Math.hypot(dx, dy);
+      const near = pointer ? Math.max(0, 1 - distance / 155) : 0;
+      ctx.fillStyle = `hsla(${fragment.hue}, 84%, 73%, ${0.19 + near * 0.38})`;
+      ctx.fillText(fragment.text, x + dx * near * 0.45, y + dy * near * 0.45);
+    }
+    if (ripple && elapsed - ripple.start < 0.8) {
+      const progress = (elapsed - ripple.start) / 0.8;
+      ctx.strokeStyle = `rgba(110, 255, 220, ${0.65 * (1 - progress)})`;
+      ctx.beginPath();
+      ctx.arc(ripple.x, ripple.y, 12 + progress * 135, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+  }
+
+  function animate(time) {
+    if (lastTime) elapsed += Math.min(time - lastTime, 40) / 1000;
+    lastTime = time;
+    draw();
+    frame = requestAnimationFrame(animate);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    lastTime = 0;
+    toggle.setAttribute("aria-pressed", String(playing));
+    if (playing && !document.hidden) frame = requestAnimationFrame(animate);
+    else {
+      pointer = null;
+      ripple = null;
+      draw();
+    }
+  }
+
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    playing = !playing;
+    sync();
+  });
+  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("pointermove", (event) => {
+    if (playing) pointer = { x: event.clientX, y: event.clientY };
+  }, { passive: true });
+  window.addEventListener("pointerout", (event) => {
+    if (!event.relatedTarget) pointer = null;
+  }, { passive: true });
+  window.addEventListener("pointerdown", (event) => {
+    if (!playing || event.target.closest("a, button, input, textarea, select, [role=button], .modal, .portfolio-assistant")) return;
+    ripple = { x: event.clientX, y: event.clientY, start: elapsed };
+  }, { passive: true });
+  document.addEventListener("visibilitychange", sync);
+  resize();
+  sync();
+}
+
+function initAssistant() {
+  const assistant = $("#portfolioAssistant");
+  const toggle = $("#assistantToggle");
+  const panel = $("#assistantPanel");
+  const close = $("#assistantClose");
+  const pose = $("#assistantPose");
+  const message = $("#assistantMessage");
+  const search = $("#assistantSearch");
+  const projectSelect = $("#assistantProject");
+  const poses = ["idle", "reading", "idle", "break"];
+  let poseIndex = 0;
+
+  for (const { id, title } of PROJECTS) {
+    projectSelect.add(new Option(title, id));
+  }
+
+  function setOpen(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+    if (open) {
+      pose.src = "assets/assistant/reading.png";
+      close.focus();
+    } else {
+      pose.src = "assets/assistant/idle.png";
+      toggle.focus();
+    }
+  }
+
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  close.addEventListener("click", () => setOpen(false));
+  assistant.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) setOpen(false);
+  });
+  $$(".assistant-actions button", assistant).forEach((button) => {
+    button.addEventListener("click", () => {
+      const action = button.dataset.assistant;
+      if (action === "demos") {
+        search.hidden = false;
+        message.textContent = "Elige un juego y te muestro su demo.";
+        projectSelect.focus();
+        return;
+      }
+      setOpen(false);
+      const section = document.getElementById(action);
+      const heading = $("h2", section);
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      section.scrollIntoView();
+    });
+  });
+  search.addEventListener("submit", (event) => {
+    event.preventDefault();
+    setOpen(false);
+    openModal(projectSelect.value);
+  });
+  if (!prefersReducedMotion) {
+    window.setInterval(() => {
+      if (document.hidden || !panel.hidden) return;
+      poseIndex = (poseIndex + 1) % poses.length;
+      pose.src = `assets/assistant/${poses[poseIndex]}.png`;
+    }, 3800);
+  }
+  assistant.hidden = false;
+}
+
 /* ============================================================
    13. INIT
 ============================================================ */
@@ -590,6 +755,8 @@ function init() {
   initNav();
   initForm();
   initHeroSpotlight();
+  initCodeField();
+  initAssistant();
 
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
