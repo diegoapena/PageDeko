@@ -2141,6 +2141,7 @@ ul {
 .project-backdrop__screen {
   position: sticky;
   top: 0;
+  height: 100vh;
   height: min(100%, 100svh);
   overflow: hidden;
 }
@@ -2157,6 +2158,7 @@ ul {
 .project-backdrop__screen img,
 .project-backdrop__screen video {
   object-fit: cover;
+  filter: saturate(0.8);
 }
 
 .project-backdrop__screen video {
@@ -2171,9 +2173,12 @@ ul {
 .project-backdrop__screen::after {
   content: "";
   background:
-    linear-gradient(180deg, #090c1580, #090c1520 34%, #090c15e8),
-    linear-gradient(90deg, #090c15db, #090c1573 55%, #090c15aa),
-    repeating-linear-gradient(0deg, #090c152a 0 1px, transparent 1px 5px);
+    linear-gradient(180deg, #090c15a6, #090c1533 42%, #090c15),
+    linear-gradient(90deg, #090c15bd, #090c157a 50%, #090c15bd);
+}
+
+#projects > .container {
+  position: relative;
 }
 
 .project-reel {

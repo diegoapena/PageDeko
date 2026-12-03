@@ -683,6 +683,9 @@ function initCodeField() {
 
 function initProjectBackdrop() {
   const section = $("#projects");
+  const backdrop = $(".project-backdrop", section);
+  if (getComputedStyle(backdrop).position !== "absolute") return;
+  backdrop.hidden = false;
   const video = $("#projectBackdropVideo");
   const poster = $("#projectBackdropPoster");
   const controls = $("#projectReel");
