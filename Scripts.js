@@ -88,6 +88,10 @@ const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(sel
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+function demoSource(project) {
+  return `assets/projects/${project.id}-demo.mp4`;
+}
+
 /** Escapa texto para inyectarlo con innerHTML sin romper el HTML. */
 function esc(value) {
   return String(value)
@@ -202,7 +206,7 @@ function fillModal(project) {
   };
   demo.poster = project.image || "";
   demo.setAttribute("aria-label", `Demostración de ${project.title}`);
-  demo.src = `assets/projects/${project.id}-demo.mp4`;
+  demo.src = demoSource(project);
   if (project.image) {
     modalImage.src = project.image;
     modalImage.alt = project.status ? "Escenario de OverWrite en Roblox Studio" : `Imagen de ${project.title}`;
@@ -677,6 +681,64 @@ function initCodeField() {
   sync();
 }
 
+function initProjectBackdrop() {
+  const section = $("#projects");
+  const video = $("#projectBackdropVideo");
+  const poster = $("#projectBackdropPoster");
+  const controls = $("#projectReel");
+  const title = $("#reelDetails");
+  const playback = $("#reelPlayback");
+  let index = 0;
+  let visible = !("IntersectionObserver" in window);
+  let active = !prefersReducedMotion;
+
+  function sync() {
+    playback.textContent = active ? "Pausar fondo" : "Reproducir fondo";
+    if (!active || !visible || document.hidden || document.body.classList.contains("modal-open")) {
+      video.pause();
+      return;
+    }
+    const source = demoSource(PROJECTS[index]);
+    if (video.getAttribute("src") !== source) video.src = source;
+    video.play().catch(() => {
+      // Changing clips or leaving the section can interrupt a pending play().
+      if (video.error) video.classList.remove("is-playing");
+    });
+  }
+
+  function select(offset) {
+    index = (index + offset + PROJECTS.length) % PROJECTS.length;
+    const project = PROJECTS[index];
+    video.pause();
+    video.classList.remove("is-playing");
+    poster.src = project.image;
+    title.textContent = project.title;
+    section.style.setProperty("--reel-accent", project.accent);
+    sync();
+  }
+
+  $("#reelPrev").addEventListener("click", () => select(-1));
+  $("#reelNext").addEventListener("click", () => select(1));
+  title.addEventListener("click", () => openModal(PROJECTS[index].id));
+  playback.addEventListener("click", () => {
+    active = !active;
+    sync();
+  });
+  video.addEventListener("playing", () => video.classList.add("is-playing"));
+  video.addEventListener("ended", () => select(1));
+  video.addEventListener("error", () => video.classList.remove("is-playing"));
+  document.addEventListener("visibilitychange", sync);
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(section);
+  }
+  select(0);
+  controls.hidden = false;
+}
+
 function initAssistant() {
   const assistant = $("#portfolioAssistant");
   const toggle = $("#assistantToggle");
@@ -756,6 +818,7 @@ function init() {
   initForm();
   initHeroSpotlight();
   initCodeField();
+  initProjectBackdrop();
   initAssistant();
 
   const year = $("#year");

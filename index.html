@@ -220,6 +220,12 @@ diseño sonoro</span>
          04 · PROYECTOS
     ============================================================ -->
     <section class="section" id="projects">
+      <div class="project-backdrop" aria-hidden="true">
+        <div class="project-backdrop__screen">
+          <img id="projectBackdropPoster" src="assets/projects/the-last-song.png" alt="" loading="lazy" />
+          <video id="projectBackdropVideo" muted playsinline preload="none" tabindex="-1"></video>
+        </div>
+      </div>
       <div class="container">
         <header class="section-head">
 
@@ -228,6 +234,13 @@ diseño sonoro</span>
             Explora mis juegos por motor y abre cada tarjeta para ver el proyecto.
           </p>
         </header>
+
+        <div class="project-reel" id="projectReel" aria-label="Controles del fondo de juegos" hidden>
+          <button type="button" id="reelPrev" aria-label="Video anterior">‹</button>
+          <button type="button" id="reelDetails" class="project-reel__title" title="Abrir ficha del juego"></button>
+          <button type="button" id="reelNext" aria-label="Siguiente video">›</button>
+          <button type="button" id="reelPlayback">Pausar fondo</button>
+        </div>
 
         <div class="filters reveal" role="group" aria-label="Filtrar proyectos por motor">
           <button class="filter is-active" data-filter="all" aria-pressed="true">Todo</button>
