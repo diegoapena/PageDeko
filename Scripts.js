@@ -7,7 +7,7 @@ const PROJECTS = [
     "engine": "Unity",
     "engineKey": "unity",
     "year": "2026",
-    "accent": "#ff789b",
+    "accent": "#f2c230",
     "url": "https://diegoa-26.itch.io/the-last-song",
     "image": "assets/projects/the-last-song.png"
   },
@@ -17,7 +17,7 @@ const PROJECTS = [
     "engine": "Unity",
     "engineKey": "unity",
     "year": "2026",
-    "accent": "#9c84ff",
+    "accent": "#a9abcc",
     "url": "https://diegoa-26.itch.io/midnight",
     "image": "assets/projects/midnight.png"
   },
@@ -27,7 +27,7 @@ const PROJECTS = [
     "engine": "Unity",
     "engineKey": "unity",
     "year": "2026",
-    "accent": "#6ce8a4",
+    "accent": "#f2921d",
     "url": "https://diegoa-26.itch.io/microbeops",
     "image": "assets/projects/microbeops.png"
   },
@@ -37,7 +37,7 @@ const PROJECTS = [
     "engine": "Unity",
     "engineKey": "unity",
     "year": "2026",
-    "accent": "#ffd06a",
+    "accent": "#f2c230",
     "url": "https://diegoa-26.itch.io/tooncity",
     "image": "assets/projects/tooncity.png"
   },
@@ -47,7 +47,7 @@ const PROJECTS = [
     "engine": "Unity",
     "engineKey": "unity",
     "year": "2025",
-    "accent": "#6edcff",
+    "accent": "#a9abcc",
     "url": "https://diegoa-26.itch.io/gd-game",
     "image": "assets/projects/gd-game.png"
   },
@@ -57,14 +57,14 @@ const PROJECTS = [
     "engine": "Construct",
     "engineKey": "construct",
     "year": "",
-    "accent": "#ff95ef",
+    "accent": "#f78357",
     "url": "https://diegoa-26.itch.io/spectral-scape",
     "image": "assets/projects/spectral-scape.png"
   },
   {
     "id": "target-shooting-simulator",
     "title": "Target Shooting Simulator",
-    "accent": "#ffbb69",
+    "accent": "#f2921d",
     "image": "assets/projects/target-shooting-simulator.png",
     "url": "https://diegoa-26.itch.io/bow-simulator-with-arduino"
   },
@@ -74,7 +74,7 @@ const PROJECTS = [
     "engine": "Roblox",
     "engineKey": "roblox",
     "year": "",
-    "accent": "#76dcff",
+    "accent": "#f78357",
     "image": "overwrite-roblox.png",
     "status": "En desarrollo"
   }
@@ -542,7 +542,7 @@ function initForm() {
     if (!nameValid || !emailValid || !messageValid) {
       if (status) {
         status.textContent = "Revisa los campos marcados.";
-        status.style.color = "var(--magenta)";
+        status.style.color = "var(--ember)";
       }
       showToast("Revisa los campos marcados.", "error");
       const firstInvalid = form.querySelector(".field.is-invalid input, .field.is-invalid textarea");
@@ -614,7 +614,7 @@ function initCodeField() {
       y: (Math.floor(index / columns) / 5) * height + Math.random() * height / 6,
       speed: 8 + Math.random() * 14,
       text: snippets[index % snippets.length],
-      hue: [164, 188, 260][index % 3]
+      hue: [43, 25, 239][index % 3]
     }));
     if (!playing) draw();
   }
@@ -634,7 +634,7 @@ function initCodeField() {
     }
     if (ripple && elapsed - ripple.start < 0.8) {
       const progress = (elapsed - ripple.start) / 0.8;
-      ctx.strokeStyle = `rgba(110, 255, 220, ${0.65 * (1 - progress)})`;
+      ctx.strokeStyle = `rgba(242, 194, 48, ${0.65 * (1 - progress)})`;
       ctx.beginPath();
       ctx.arc(ripple.x, ripple.y, 12 + progress * 135, 0, 2 * Math.PI);
       ctx.stroke();
