@@ -2421,8 +2421,14 @@ ul {
   border: 0;
   border-radius: 0.7rem;
   background: transparent;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   filter: drop-shadow(0 4px 5px #000a);
+}
+
+.portfolio-assistant.is-carried .assistant-toggle {
+  cursor: grabbing;
 }
 
 .assistant-toggle img {
@@ -2449,27 +2455,27 @@ ul {
 
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-assistant {
-    animation: mini-deko-patrol 22s ease-in-out infinite alternate;
+    animation: mini-deko-patrol 22s linear infinite alternate;
   }
 
-  .portfolio-assistant:is(:hover, :focus-within, .is-open, .is-falling) {
+  .portfolio-assistant:is(:hover, :focus-within, .is-open, .is-falling, .is-carried) {
     animation-play-state: paused;
   }
 
-  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) .assistant-toggle {
+  .portfolio-assistant:not(.is-open, .is-falling, .is-carried, :hover, :focus-within) .assistant-toggle {
     animation: mini-deko-step 0.34s ease-in-out infinite alternate;
   }
 
-  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) #assistantPose {
+  .portfolio-assistant:not(.is-open, .is-falling, .is-carried, :hover, :focus-within) #assistantPose {
     clip-path: inset(0 0 26% 0);
   }
 
-  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) .assistant-leg {
+  .portfolio-assistant:not(.is-open, .is-falling, .is-carried, :hover, :focus-within) .assistant-leg {
     display: block;
     animation: mini-deko-stride 0.68s ease-in-out infinite;
   }
 
-  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) .assistant-leg--right {
+  .portfolio-assistant:not(.is-open, .is-falling, .is-carried, :hover, :focus-within) .assistant-leg--right {
     animation-delay: -0.34s;
   }
 

@@ -812,6 +812,9 @@ function initAssistant() {
   const message = $("#assistantMessage");
   const search = $("#assistantSearch");
   const projectSelect = $("#assistantProject");
+  let grab = null;
+  let flight = 0;
+  let suppressClick = false;
   for (const { id, title } of PROJECTS) {
     projectSelect.add(new Option(title, id));
   }
@@ -838,7 +841,108 @@ function initAssistant() {
     }
   }
 
-  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  toggle.addEventListener("click", (event) => {
+    if (flight || (event.detail && suppressClick)) return;
+    setOpen(panel.hidden);
+  });
+  toggle.addEventListener("dragstart", (event) => event.preventDefault());
+
+  function positionDeko(x, y, angle = 0) {
+    assistant.style.transform = `translate(${x}px, ${y}px)`;
+    toggle.style.rotate = `${angle}deg`;
+  }
+
+  toggle.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || !event.isPrimary || !panel.hidden || flight) return;
+    suppressClick = false;
+    grab = {
+      id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      x: 0, y: 0, vx: 0, vy: 0, time: event.timeStamp, moving: false
+    };
+    toggle.setPointerCapture(event.pointerId);
+  });
+
+  toggle.addEventListener("pointermove", (event) => {
+    if (grab?.id !== event.pointerId) return;
+    const dx = event.clientX - grab.startX;
+    const dy = event.clientY - grab.startY;
+    if (!grab.moving) {
+      if (Math.hypot(dx, dy) < 7) return;
+      grab.moving = true;
+      suppressClick = true;
+      assistant.classList.add("is-carried");
+      assistant.classList.remove("is-falling");
+      toggle.blur();
+      pose.src = "assets/assistant/idle.png";
+      const rect = assistant.getBoundingClientRect();
+      grab.minX = -rect.left;
+      grab.maxX = document.documentElement.clientWidth - rect.right;
+      grab.minY = -rect.top;
+    }
+    const x = Math.min(grab.maxX, Math.max(grab.minX, dx));
+    const y = Math.min(0, Math.max(grab.minY, dy));
+    const elapsed = Math.max(12, event.timeStamp - grab.time);
+    grab.vx = (x - grab.x) / elapsed;
+    grab.vy = (y - grab.y) / elapsed;
+    Object.assign(grab, { x, y, time: event.timeStamp });
+    positionDeko(x, y, Math.max(-14, Math.min(14, grab.vx * 8)));
+  });
+
+  function releaseDeko(event) {
+    if (grab?.id !== event.pointerId) return;
+    const state = grab;
+    grab = null;
+    if (!state.moving) return;
+
+    const patrol = assistant.getAnimations().find((animation) => animation.animationName === "mini-deko-patrol");
+    const duration = patrol?.effect?.getTiming().duration;
+    const previousX = parseFloat(getComputedStyle(assistant).translate) || 0;
+    function land() {
+      flight = 0;
+      if (duration > 0) {
+        const travel = Math.max(1, window.innerWidth - assistant.offsetWidth - 72);
+        const progress = Math.min(1, Math.max(0, (previousX + state.x) / travel));
+        patrol.currentTime = duration * (state.vx < 0 ? 2 - progress : progress);
+      }
+      assistant.style.removeProperty("transform");
+      toggle.style.removeProperty("rotate");
+      assistant.classList.remove("is-carried");
+    }
+    if (prefersReducedMotion) {
+      land();
+      return;
+    }
+    const recent = event.type === "pointerup" && event.timeStamp - state.time < 115;
+    state.vx = recent ? Math.max(-1.4, Math.min(1.4, state.vx)) : 0;
+    state.vy = recent ? Math.max(-1.1, Math.min(1.5, state.vy)) : 0;
+    let lastTime = performance.now();
+    let bounced = false;
+
+    function fall(now) {
+      const dt = Math.min(30, now - lastTime);
+      lastTime = now;
+      state.x = Math.min(state.maxX, Math.max(state.minX, state.x + state.vx * dt));
+      state.vx *= Math.pow(0.997, dt);
+      state.vy += 0.004 * dt;
+      state.y = Math.max(state.minY, state.y + state.vy * dt);
+      if (state.y >= 0) {
+        state.y = 0;
+        if (bounced || state.vy < 0.45) {
+          land();
+          return;
+        }
+        bounced = true;
+        state.vy *= -0.34;
+      }
+      positionDeko(state.x, state.y, Math.max(-28, Math.min(28, state.vx * 18 + state.vy * 7)));
+      flight = requestAnimationFrame(fall);
+    }
+    flight = requestAnimationFrame(fall);
+  }
+
+  toggle.addEventListener("pointerup", releaseDeko);
+  toggle.addEventListener("pointercancel", releaseDeko);
+  toggle.addEventListener("lostpointercapture", releaseDeko);
   close.addEventListener("click", () => setOpen(false));
   assistant.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) setOpen(false);
@@ -879,7 +983,7 @@ function initAssistant() {
       const speed = distance / Math.max(16, now - previousTime);
       previousY = y;
       previousTime = now;
-      if (!panel.hidden || document.body.classList.contains("modal-open") || now - lastFall < 1200) return;
+      if (grab || flight || !panel.hidden || document.body.classList.contains("modal-open") || now - lastFall < 1200) return;
       if (distance < 35 || (speed < 1.8 && distance < 260)) return;
       lastFall = now;
       pose.src = "assets/assistant/reading.png";
