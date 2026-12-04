@@ -819,10 +819,20 @@ function initAssistant() {
     projectSelect.add(new Option(title, id));
   }
 
+  function alignPanel() {
+    const { left } = toggle.getBoundingClientRect();
+    const margin = 12;
+    const rightLimit = document.documentElement.clientWidth - panel.offsetWidth - margin;
+    panel.style.left = `${Math.min(Math.max(left, margin), Math.max(margin, rightLimit)) - left}px`;
+  }
+
   function setOpen(open) {
     toggle.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
+    assistant.classList.toggle("is-open", open);
     if (open) {
+      assistant.classList.remove("is-falling");
+      alignPanel();
       pose.src = "assets/assistant/reading.png";
       close.focus();
     } else {
@@ -858,9 +868,33 @@ function initAssistant() {
     setOpen(false);
     openModal(projectSelect.value);
   });
+  window.addEventListener("resize", () => {
+    if (!panel.hidden) alignPanel();
+  }, { passive: true });
   if (!prefersReducedMotion) {
+    let previousY = window.scrollY;
+    let previousTime = performance.now();
+    let lastFall = -Infinity;
+    window.addEventListener("scroll", () => {
+      const now = performance.now();
+      const y = window.scrollY;
+      const distance = Math.abs(y - previousY);
+      const speed = distance / Math.max(16, now - previousTime);
+      previousY = y;
+      previousTime = now;
+      if (!panel.hidden || document.body.classList.contains("modal-open") || now - lastFall < 1200) return;
+      if (distance < 35 || (speed < 1.8 && distance < 260)) return;
+      lastFall = now;
+      pose.src = "assets/assistant/reading.png";
+      assistant.classList.add("is-falling");
+    }, { passive: true });
+    toggle.addEventListener("animationend", (event) => {
+      if (event.animationName !== "mini-deko-fall") return;
+      assistant.classList.remove("is-falling");
+      if (panel.hidden) pose.src = `assets/assistant/${poses[poseIndex]}.png`;
+    });
     window.setInterval(() => {
-      if (document.hidden || !panel.hidden) return;
+      if (document.hidden || !panel.hidden || assistant.classList.contains("is-falling")) return;
       poseIndex = (poseIndex + 1) % poses.length;
       pose.src = `assets/assistant/${poses[poseIndex]}.png`;
     }, 3800);
