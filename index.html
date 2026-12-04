@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="Styles.css?v=mini-deko-patrol" />
+  <link rel="stylesheet" href="Styles.css?v=mini-deko-walk" />
 
   <!-- Evita el "flash" de contenido antes de que actúe el JS -->
   <script>
@@ -416,12 +416,13 @@ diseño sonoro</span>
         <button type="submit">Abrir demo</button>
       </form>
     </section>
-    <button class="assistant-toggle" id="assistantToggle" type="button" aria-controls="assistantPanel" aria-expanded="false">
+    <button class="assistant-toggle" id="assistantToggle" type="button" aria-label="Mini Deko, asistente del portafolio" aria-controls="assistantPanel" aria-expanded="false">
       <img id="assistantPose" src="assets/assistant/idle.png" alt="" width="168" height="286" />
-      <span>Mini Deko</span>
+      <img class="assistant-leg assistant-leg--left" src="assets/assistant/idle.png" alt="" width="168" height="286" />
+      <img class="assistant-leg assistant-leg--right" src="assets/assistant/idle.png" alt="" width="168" height="286" />
     </button>
   </aside>
 
-  <script src="Scripts.js?v=mini-deko-patrol" defer></script>
+  <script src="Scripts.js?v=mini-deko-walk" defer></script>
 </body>
 </html>

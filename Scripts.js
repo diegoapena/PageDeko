@@ -812,9 +812,6 @@ function initAssistant() {
   const message = $("#assistantMessage");
   const search = $("#assistantSearch");
   const projectSelect = $("#assistantProject");
-  const poses = ["idle", "reading", "idle", "break"];
-  let poseIndex = 0;
-
   for (const { id, title } of PROJECTS) {
     projectSelect.add(new Option(title, id));
   }
@@ -891,13 +888,8 @@ function initAssistant() {
     toggle.addEventListener("animationend", (event) => {
       if (event.animationName !== "mini-deko-fall") return;
       assistant.classList.remove("is-falling");
-      if (panel.hidden) pose.src = `assets/assistant/${poses[poseIndex]}.png`;
+      if (panel.hidden) pose.src = "assets/assistant/idle.png";
     });
-    window.setInterval(() => {
-      if (document.hidden || !panel.hidden || assistant.classList.contains("is-falling")) return;
-      poseIndex = (poseIndex + 1) % poses.length;
-      pose.src = `assets/assistant/${poses[poseIndex]}.png`;
-    }, 3800);
   }
   assistant.hidden = false;
 }

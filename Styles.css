@@ -2386,7 +2386,6 @@ ul {
 }
 
 .code-toggle,
-.assistant-toggle,
 .assistant-panel button,
 .assistant-panel select {
   color: var(--text);
@@ -2414,21 +2413,38 @@ ul {
 }
 
 .assistant-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 2rem;
-  border-color: #b17d42;
-  padding: 0.25rem 0.8rem 0.25rem 0.45rem;
-  box-shadow: 0 0 1.5rem #f2921d38;
-  font-size: 0.875rem;
+  position: relative;
+  display: block;
+  width: clamp(3.55rem, 7vw, 4.55rem);
+  aspect-ratio: 168 / 286;
+  padding: 0;
+  border: 0;
+  border-radius: 0.7rem;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 5px #000a);
 }
 
 .assistant-toggle img {
-  width: 2rem;
-  height: 3.35rem;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 2px 5px #0009);
+}
+
+.assistant-toggle .assistant-leg {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.assistant-leg--left {
+  clip-path: polygon(25% 74%, 53% 74%, 53% 100%, 25% 100%);
+  transform-origin: 40% 75%;
+}
+
+.assistant-leg--right {
+  clip-path: polygon(53% 74%, 78% 74%, 78% 100%, 53% 100%);
+  transform-origin: 64% 75%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2440,8 +2456,21 @@ ul {
     animation-play-state: paused;
   }
 
-  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) .assistant-toggle img {
-    animation: mini-deko-step 0.6s ease-in-out infinite;
+  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) .assistant-toggle {
+    animation: mini-deko-step 0.34s ease-in-out infinite alternate;
+  }
+
+  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) #assistantPose {
+    clip-path: inset(0 0 26% 0);
+  }
+
+  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) .assistant-leg {
+    display: block;
+    animation: mini-deko-stride 0.68s ease-in-out infinite;
+  }
+
+  .portfolio-assistant:not(.is-open, .is-falling, :hover, :focus-within) .assistant-leg--right {
+    animation-delay: -0.34s;
   }
 
   .portfolio-assistant.is-falling .assistant-toggle {
@@ -2454,8 +2483,15 @@ ul {
   }
 
   @keyframes mini-deko-step {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-4px) rotate(4deg); }
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(-3px) rotate(2deg); }
+  }
+
+  @keyframes mini-deko-stride {
+    0%, 100% { transform: rotate(-12deg); }
+    25% { transform: translateY(-3px) rotate(0); }
+    50% { transform: rotate(12deg); }
+    75% { transform: rotate(0); }
   }
 
   @keyframes mini-deko-fall {
@@ -2473,7 +2509,7 @@ ul {
   bottom: calc(100% + 0.55rem);
   left: 0;
   width: min(23rem, calc(100vw - 1.5rem));
-  max-height: calc(100dvh - 5rem);
+  max-height: calc(100dvh - 9rem);
   overflow: auto;
   padding: 0.9rem;
   background: linear-gradient(145deg, #46334f, #24192b 72%);
@@ -2518,7 +2554,6 @@ ul {
 }
 
 .assistant-panel button:hover,
-.assistant-toggle:hover,
 .code-toggle:hover {
   border-color: #f2c230;
   background: #573345;
