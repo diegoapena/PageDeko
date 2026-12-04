@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="Styles.css?v=project-backdrop-2" />
+  <link rel="stylesheet" href="Styles.css?v=overwrite-orbit" />
 
   <!-- Evita el "flash" de contenido antes de que actúe el JS -->
   <script>
@@ -117,13 +117,20 @@
           <div class="player-card">
             <div class="player-card__top"><span class="status"><i aria-hidden="true"></i>En desarrollo</span></div>
 
-            <div class="player-card__avatar" aria-hidden="true">
-              <span>◈</span>
-            </div>
-
             <h2 class="player-card__name">OverWrite</h2>
             <p class="player-card__class">Roblox Studio</p>
-            <a class="link-arrow" href="#projects">Ver proyectos <span aria-hidden="true">↗</span></a>
+            <div class="devlog" id="overwriteDevlog">
+              <video controls muted playsinline preload="none" poster="assets/overwrite/poster.jpg" src="assets/overwrite/pasillo.mp4" aria-label="OverWrite: pasillo con luz roja"></video>
+              <div class="devlog-caption" aria-live="polite">
+                <strong>Pasillo con luz roja</strong>
+                <p>Recorrido en primera persona por un corredor oscuro con iluminación roja.</p>
+              </div>
+              <div class="devlog-scenes" role="group" aria-label="Escenas del desarrollo" hidden>
+                <button type="button" data-clip="pasillo" data-title="Pasillo con luz roja" data-caption="Recorrido en primera persona por un corredor oscuro con iluminación roja." aria-pressed="true">Pasillo</button>
+                <button type="button" data-clip="sala" data-title="Sala principal" data-caption="La cámara entra en la sala y muestra su distribución y las luces del techo." aria-pressed="false">Sala principal</button>
+                <button type="button" data-clip="luces" data-title="Contraste de luces" data-caption="La iluminación verde y roja destaca zonas distintas del mismo espacio." aria-pressed="false">Iluminación</button>
+              </div>
+            </div>
           </div>
         </aside>
       </div>
@@ -280,13 +287,24 @@ diseño sonoro</span>
               diego.apena.dm@gmail.com
             </a>
 
-            <ul class="socials">
-              <li><a href="https://www.instagram.com/deko_o08/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://www.tiktok.com/@deko_a0" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://diegoa-26.itch.io/" target="_blank" rel="noopener">itch.io <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://www.youtube.com/@dekoa_official" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://kick.com/deko-a" target="_blank" rel="noopener">Kick <span aria-hidden="true">↗</span></a></li>
-            </ul>
+            <div class="social-orbit" id="socialOrbit" role="group" aria-label="Redes sociales">
+              <div class="social-orbit__stage">
+                <div class="social-orbit__planet" aria-hidden="true"><span>if (online)</span><span>{ deko }</span><span>connect();</span></div>
++                <a href="https://www.instagram.com/deko_o08/" target="_blank" rel="noopener" style="--orbit-delay: -0s; --orbit-position: 0%" data-handle="@deko_o08" data-profile-type="Fotos y videos">Instagram</a>
+                <a href="https://www.tiktok.com/@deko_a0" target="_blank" rel="noopener" style="--orbit-delay: -5s; --orbit-position: 20%" data-handle="@deko_a0" data-profile-type="Videos cortos">TikTok</a>
+                <a href="https://diegoa-26.itch.io/" target="_blank" rel="noopener" style="--orbit-delay: -10s; --orbit-position: 40%" data-handle="DiegoA_26" data-profile-type="Juegos y prototipos">itch.io</a>
+                <a href="https://www.youtube.com/@dekoa_official" target="_blank" rel="noopener" style="--orbit-delay: -15s; --orbit-position: 60%" data-handle="@dekoa_official" data-profile-type="Canal de videos">YouTube</a>
+                <a href="https://kick.com/deko-a" target="_blank" rel="noopener" style="--orbit-delay: -20s; --orbit-position: 80%" data-handle="deko-a" data-profile-type="Canal de directos">Kick</a>
+              </div>
+              <div class="social-orbit__preview" id="socialPreview" hidden>
+                <div>
+                  <strong>Instagram</strong>
+                  <p><span>@deko_o08</span> · <span>Fotos y videos</span></p>
+                </div>
+                <a href="https://www.instagram.com/deko_o08/" target="_blank" rel="noopener">Abrir perfil</a>
+              </div>
+              <button class="social-orbit__pause" type="button" hidden>Pausar órbita</button>
+            </div>
           </div>
 
           <form class="contact-form reveal" id="contactForm" novalidate>
@@ -404,6 +422,6 @@ diseño sonoro</span>
     </button>
   </aside>
 
-  <script src="Scripts.js?v=project-backdrop-2" defer></script>
+  <script src="Scripts.js?v=overwrite-orbit" defer></script>
 </body>
 </html>

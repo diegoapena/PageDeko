@@ -742,6 +742,67 @@ function initProjectBackdrop() {
   controls.hidden = false;
 }
 
+function initOverwriteDevlog() {
+  const devlog = $("#overwriteDevlog");
+  const video = $("video", devlog);
+  const caption = $(".devlog-caption", devlog);
+  const scenes = $(".devlog-scenes", devlog);
+  const buttons = $$("button", scenes);
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const { clip, title, caption: description } = button.dataset;
+      for (const scene of buttons) scene.setAttribute("aria-pressed", String(scene === button));
+      $("strong", caption).textContent = title;
+      $("p", caption).textContent = description;
+      video.setAttribute("aria-label", `OverWrite: ${title}`);
+      video.removeAttribute("poster");
+      video.src = `assets/overwrite/${clip}.mp4`;
+      video.play().catch(() => {});
+    });
+  }
+  scenes.hidden = false;
+}
+
+function initSocialOrbit() {
+  const orbit = $("#socialOrbit");
+  const preview = $("#socialPreview");
+  const toggle = $(".social-orbit__pause", orbit);
+  const profile = $("a", preview);
+  const [handle, description] = $$("span", preview);
+
+  function showProfile(link) {
+    $("strong", preview).textContent = link.textContent;
+    handle.textContent = link.dataset.handle;
+    description.textContent = link.dataset.profileType;
+    profile.href = link.href;
+    profile.setAttribute("aria-label", `Abrir perfil de ${link.textContent}: ${link.dataset.handle}`);
+  }
+
+  for (const link of $$(".social-orbit__stage a", orbit)) {
+    link.addEventListener("pointerenter", () => showProfile(link));
+    link.addEventListener("focus", () => showProfile(link));
+    link.addEventListener("click", (event) => {
+      if (event.pointerType !== "touch" || orbit.dataset.touchProfile === link.href) return;
+      event.preventDefault();
+      showProfile(link);
+      orbit.dataset.touchProfile = link.href;
+    });
+  }
+
+  function setPaused(paused) {
+    orbit.classList.toggle("is-paused", paused);
+    toggle.textContent = paused ? "Animar órbita" : "Pausar órbita";
+  }
+
+  setPaused(prefersReducedMotion);
+  toggle.addEventListener("click", () => {
+    setPaused(!orbit.classList.contains("is-paused"));
+  });
+  preview.hidden = false;
+  toggle.hidden = false;
+}
+
 function initAssistant() {
   const assistant = $("#portfolioAssistant");
   const toggle = $("#assistantToggle");
@@ -822,6 +883,8 @@ function init() {
   initHeroSpotlight();
   initCodeField();
   initProjectBackdrop();
+  initOverwriteDevlog();
+  initSocialOrbit();
   initAssistant();
 
   const year = $("#year");
